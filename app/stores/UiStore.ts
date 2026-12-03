@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // Persist so the primary sidebar state survives a reload, including when
+      // it has been closed.
+      this.persist();
     }
   };
 

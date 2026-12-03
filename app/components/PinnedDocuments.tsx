@@ -81,9 +81,11 @@ function PinnedDocuments({
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
+      // Only start a drag once the pointer has actually moved. A time-based
+      // delay turned a press-and-hold click into a drag, which swallowed the
+      // navigation.
       activationConstraint: {
-        delay: 100,
-        tolerance: 5,
+        distance: 5,
       },
     }),
     useSensor(KeyboardSensor, {
